@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form method="post" action="welcome.html">
+        <label for="fnm">First Name</label>
+        <input type="text" id="fnm" name="fnm">
+        <label for="lnm">Last Name</label>
+        <input type="text" id="lnm" name="lnm">
+        <input type="submit" value="Submit">
+    </form>
+    <script>
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '');
+        xhr.onreadystatechange = function () {
+            if(xhr.readyState == 4) {
+                if(xhr.status == 200) {
+                    var dataObj = JSON.parse(xhr.responseText);
+                }
+            }
+            xhr.send({});
+        }
+    </script>
+</body>
+</html>
